@@ -1,0 +1,14 @@
+-- TiDB Cloud SQL Editor: avval bazani yarating, keyin qolganini bajaring.
+CREATE DATABASE IF NOT EXISTS km_link;
+USE km_link;
+
+CREATE TABLE IF NOT EXISTS links (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  code CHAR(6) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  url VARCHAR(500) NOT NULL,
+  clicks INT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_links_code (code)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+SHOW TABLES;
